@@ -28,7 +28,7 @@ function JobCard({ job, user }) {
   };
 
   return (
-    <div>
+    <div className="card">
       <h3>{job.jobTitle}</h3>
       <p>{job.companyName} - {job.location}</p>
       <p>Experience: {job.experienceRequired}</p>

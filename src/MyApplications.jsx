@@ -17,7 +17,7 @@ function MyApplication() {
             <h2>My Applications</h2>    
             {application.length === 0 && <p>You haven't applied to any job yet.</p>}
             {application.map((app) => (
-                <div key={app.id}>
+                <div className="card" key={app.id}>
                     <h3>{app.jobTitle} - {app.companyName}</h3>
                     <p>Status: {app.status}</p>
                 </div>

@@ -3,7 +3,8 @@ import Header from "./Header";
 import Register from "./Register";
 import Login from "./Login";
 import JobList from "./JobList";
-import MyApplication from "./MyApplication";
+import MyApplications from "./MyApplications";
+import "./App.css";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -19,20 +20,20 @@ function App() {
 
   return (
     <div>
-      <Header />
-      {user ? (
-        <div>
-          <p>Logged in as {user.name} ({user.role})</p>
-          <button onClick={handleLogout}>Logout</button>
-          <JobList user={user} />
-          {user.role === "SEEKER" && <MyApplication />}
-        </div>
-      ) : (
-        <div>
-          <Register />
-          <Login onLogin={setUser} />
-        </div>
-      )}
+      <Header user={user} onLogout={handleLogout} />
+      <div className="container">
+        {user ? (
+          <div>
+            <JobList user={user} />
+            {user.role === "SEEKER" && <MyApplications />}
+          </div>
+        ) : (
+          <div>
+            <Register />
+            <Login onLogin={setUser} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
