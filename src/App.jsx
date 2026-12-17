@@ -5,6 +5,7 @@ import Login from "./Login";
 import JobList from "./JobList";
 import MyApplications from "./MyApplications";
 import "./App.css";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -23,10 +24,14 @@ function App() {
       <Header user={user} onLogout={handleLogout} />
       <div className="container">
         {user ? (
-          <div>
-            <JobList user={user} />
-            {user.role === "SEEKER" && <MyApplications />}
-          </div>
+          <Routes>
+            <Route path="/jobs" element={<JobList user={user} />} />
+            <Route
+              path="/my-applications"
+              element={user.role === "SEEKER" ? <MyApplications /> : <Navigate to="/jobs" />}
+            />
+            <Route path="*" element={<Navigate to="/jobs" />} />
+          </Routes>
         ) : (
           <div>
             <Register />
