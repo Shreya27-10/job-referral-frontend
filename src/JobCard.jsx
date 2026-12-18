@@ -19,7 +19,23 @@ function JobCard({ job, user }) {
         body: JSON.stringify({ resumeLink, message }),
       }
     );
+    
+    if (response.status === 403) {
+    const text = await response.text();
+    if (!text) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.reload();
+      return;
+    }
+
+    const errorData = JSON.parse(text);
+    setResult(errorData.message || "Not allowed");
+    return;
+  }
+
     const data = await response.json();
+
     if (response.ok) {
       setResult("Applied successfully!");
     } else {
